@@ -61,3 +61,7 @@ SET(WITH_SDL2APPLICATION ON CACHE BOOL "" FORCE)
 SET(WITH_GLFWAPPLICATION ON CACHE BOOL "" FORCE)
 ```
 
+## Running
+
+Executable is built into `bin/osp-magnum`. The executable should run in the bin directory, so file paths can correctly find the OSPData directory.
+
