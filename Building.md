@@ -61,6 +61,24 @@ SET(WITH_SDL2APPLICATION ON CACHE BOOL "" FORCE)
 SET(WITH_GLFWAPPLICATION ON CACHE BOOL "" FORCE)
 ```
 
+In src/CMakeLists.txt
+
+```cmake
+# change this
+find_package(Magnum REQUIRED
+    # ...
+    Sdl2Application
+    # ...
+    )
+
+# to this
+find_package(Magnum REQUIRED
+    # ...
+    GlfwApplication
+    # ...
+    )
+```
+
 ## Running
 
 Executable is built into `bin/osp-magnum`. The executable should run in the bin directory, so file paths can correctly find the OSPData directory.
