@@ -83,3 +83,6 @@ find_package(Magnum REQUIRED
 
 Executable is built into `bin/osp-magnum`. The executable should run in the bin directory, so file paths can correctly find the OSPData directory.
 
+#### Running with Visual Studio
+
+Running with VS takes a few steps to get working. VS by default will spread the binaries across several folders, separating Release and Debug builds, and will place the OSP binaries in a different place than the engine binaries. If the application crashes on startup, some .dll files may need to be copied to the OSP binaries (it will specify which one, e.g. newton.dll), and if the application runs but the game data is not being imported (e.g. no models), the VS working directory (`osp-magnum Properties > Configuration Properties > Debugging > Working Directory`) may need to be specified to point to the `/bin` folder so that the game can find the data files.
