@@ -27,14 +27,18 @@ git submodule init
 git submodule update
 ```
 
-Build using CMake, prefer not using a GUI for options to be set properly.
+Build using CMake, make sure to build into a separate directory or it will not configure.
 
 FIXME: `cmake .` might have to be run twice to properly configure
 
+Remove the --parallel flag if you don't want 100% of your CPU to be used.
+
 ```bash
-cmake .
-make
+cmake -DCMAKE_BUILD_TYPE=Debug -B build
+cmake --build build --parallel --config Debug
 ```
+
+This will build the executable in `build/bin/osp-magnum`
 
 ### Using GLFW instead of SDL2
 
@@ -81,7 +85,12 @@ find_package(Magnum REQUIRED
 
 ## Running
 
-Executable is built into `bin/osp-magnum`. The executable should run in the bin directory, so file paths can correctly find the OSPData directory.
+Executable is built into `build/bin/osp-magnum`. The executable's working directory should be the `bin` directory (not `build/bin`), so file paths can correctly find the `OSPData` directory.
+
+```bash
+cd bin
+../build/bin/osp-magnum
+```
 
 #### Running with Visual Studio
 
