@@ -212,27 +212,33 @@ network, compressed archive, or from other existing resources. Because of this,
 Packages only store loaded data of specified types, how they're loaded is
 up to the application.
 
-this system still needs work, and it may be useful to have some sort of
+This system still needs work, and it may be useful to have some sort of
 "request load" function for resources.
 
 **Managing Resources:**
 
-* **Package**
-  * Has a prefix, name, but mostly not yet implemented
-  * Stores vectors of `Resource<T>` for every class it supports
+* **`Resource<T>`**
+  * Stores generic resource data of type `T` as a member
+  * `bool m_loaded` member tracks whether or not the resource has been loaded,
+     or whether the object serves as a placeholder (this may be an issue when
+     it comes to certain resource types that can't be default initialized)
+  * References to Resources are counted using `DependRes<T>`
+
+* **`DependRes<T>`**
+  * Points to a `Resource<T>` by storing a `std::map<std::string,
+    Resource<T>>::iterator` (see `Package` below for more information)
+  * Counts references
+  * Can be null (`m_empty = true`), to be returned if a requested resource
+    doesn't exist
+  * Copyable and movable
+
+* **`Package`**
+  * Referred to by a prefix name (mostly not yet implemented)
+  * Stores a map of `Resource<T>` for each resource type it contains
   * Classes stored are addressable via a string
   * Does not do any file operations or loading by itself, only stores
   * see comments Package.h for more details
   * tl;dr: resources are planned to use paths like "pkgA:rocketenginemesh"
-
-* **Resource<T>**
-  * Keeps a T as a member.
-  * Tracks dependencies as a LinkedList of `ResDependency<T>`s
-
-* **ResDependency<T>**
-  * Points to a Resource<T>
-  * Is a LinkedList item, and Resource<T> is the LinkedList
-  * Can be safely moved around or de-allocated without worry
 
 **Loading and creating Resources:**
 
