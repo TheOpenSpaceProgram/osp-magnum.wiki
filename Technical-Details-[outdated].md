@@ -235,8 +235,10 @@ This system still needs work, and it may be useful to have some sort of
 * **`Package`**
   * Referred to by a prefix name (mostly not yet implemented)
   * Stores a map of `Resource<T>` for each resource type it contains
-  * Classes stored are addressable via a string
   * Does not do any file operations or loading by itself, only stores
+  * Stored resources are accessible via `get<TYPE_T>(std::string name)` which
+    takes the name of the requested resource and returns a `DependRes<TYPE_T>`
+    which points to the resource if it exists, or is null otherwise
   * see comments Package.h for more details
   * tl;dr: resources are planned to use paths like "pkgA:rocketenginemesh"
 
