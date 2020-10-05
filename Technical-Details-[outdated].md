@@ -315,3 +315,7 @@ Independent render and physics threads isn't implemented yet.
     * Physics Engine Update `SysNewton::update`
       * Updates Newton Dynamics, whatever happens there
 * Clear user controls
+
+### Common Errors
+
+* `GL::Context::current(): no current context`: you're forgetting to free some OpenGL-related resource (e.g. `Magnum::GL::Mesh`, `Magnum::GL::Texture2D`, or a shader program). We're working around this by clearing the resource package of these elements in `magnum_application()` in main.cpp as a temporary workaround.
