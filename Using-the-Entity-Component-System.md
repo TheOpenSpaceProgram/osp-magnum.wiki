@@ -2,11 +2,17 @@
 
 This repo uses ENTT: https://github.com/skypjack/entt
 
-Some nice resources on Data Oriented Design, along with ECS: https://github.com/dbartolini/data-oriented-design
+Entity Component System is a game engine architecture that had been gaining popularity in the game development industry for the past couple of years for good reason. This is better phrased as Entities, Components, and Systems, as it's commonly misunderstood as "a system of entities and components." Entities, Components, and Systems are separate ideas; but when put together, create a very flexible, high performance, and surprisingly simple way to structure a game (or any world consisting of 'things' that interact with each other and have common properties).
 
-i'd recommend watching oop is dead, and the overwatch one.
+* Entity: An identifier to represent a 'thing' that can contain different kinds of components. Usually this is just an integer.
+* Component: Raw data that can be associated with an entity. This can be a struct representing position, velocity, colour, health, etc... They are stored in contiguous arrays in memory.
+* System: A function that iterates all entities that contain certain components. ie. "For every component with position and velocity, add velocity to position."
 
-Both the Universe and ActiveScene use ECS. Aside from higher performance, this also makes the code cleaner, more flexible, and easier to maintain.
+There's more nice resources on this topic:
+
+https://medium.com/ingeniouslysimple/entities-components-and-systems-89c31464240d
+
+In OSP, The Universe and ActiveScene are separate ECS worlds. The universe has components to represent planets and things common to celestial objects, and the ActiveScene has typical game engine stuff like meshes and rigid bodies.
 
 ## ActiveScene ECS
 
@@ -18,7 +24,7 @@ Both the Universe and ActiveScene use ECS. Aside from higher performance, this a
 
 Systems should really refer to the functions, but here they're classes. Classes implementing the `osp::active::IDynamicSystem` interface can be added into ActiveScenes at runtime, while using the ActiveScene's FunctionOrder to insert update functions.
 
-Ideally, **systems are stateless**, or shouldn't be mutable; all state belongs in the Components. It should be possible to save/load the scene just by copying all the entities and component data. This is pretty tough to do with the Newton physics engine in SysNewton.
+Ideally, **systems are stateless**, or shouldn't be mutable once initialized; all state belongs in the Components. It should be possible to save/load the scene just by copying all the entities and component data. This is pretty tough to do with the Newton physics engine in SysNewton.
 
 ### Scene Graph
 
