@@ -8,7 +8,7 @@ This leads to the two main sides of OSP: the **Universe** section and the **Acti
 
 Both of these sections can be used like a library and are also independent of each other. Universe can be setup like a normal orbit simulator, and the ActiveScene can be used like a normal game engine. Classes can interface both an ActiveScene and a Universe, such as `osp::active::SysAreaAssociate`, which can 'activate' a Universe's Satellites into a representation in the ActiveScene.
 
-Both Universe and ActiveScene use an Entity Component System (ECS). TODO: write a page on ECS
+Both Universe and ActiveScene use an Entity Component System (ECS). see "[Using-the-Entity-Component-System](Using-the-Entity-Component-System)"
 
 Universe and ActiveScene also can't really be executed on their own, so there is also the **Application** section with the main method. The Application implementation can vary, but will generally deal with managing a Universe and ActiveScene, loading resources, game windows, 
 OpenGL context, etc...
