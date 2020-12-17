@@ -23,6 +23,15 @@ compared to this:
 * CarYellow
 * CarGreen
 
+## What to name the function?
+
+The name of the function should hint what it's doing. There's a few very common prefixes that get thrown around often, and it would be great if their meanings are consistent:
+
+* `get_` - Gets a value and returns it with almost no other operations except for checks
+* `set_` - Sets a value to an argument with almost no other operations except for checks
+* `calc_` - Calculates a value and returns it or sets a member
+* `find_` - Performs a search function, such as access a map or search through an array.
+
 # Code
 
 ## Data-Oriented Design (DOD)
