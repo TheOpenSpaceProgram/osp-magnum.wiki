@@ -1,5 +1,3 @@
-Most discussions happen in the [OSP Discord Server](https://discord.gg/7xFsKRg). This is the best place to ask questions for a quick response. 
-
 # Style
 
 The coding style is written on this google doc. This isn't quite done yet, and is kind of an open issue:
@@ -10,8 +8,7 @@ https://docs.google.com/document/d/1dJW-E6SN41XQuvidHRhp41O_1mJmP90bar1egZ31c10/
 * Always include curly braces for flow control. Do not do `if (condition) foo(); else bar();`
 
 ## Name things with noun first
-
-I'm not quite sure what it's formally called, but "adjective-last, base class first, or important info first" is preferred. This should make it easier to read (and also sort) sequences of variables. 
+Prefer to name things by what they are first. This should make it easier to read (and also sort) sequences of variables. 
 
 ie: this is kind of hard to read:
 * RedCar
@@ -32,11 +29,16 @@ The name of the function should hint what it's doing. There's a few very common 
 * `calc_` - Calculates a value and returns it or sets a member
 * `find_` - Performs a search function, such as access a map or search through an array.
 
+## osp-magnum specific Prefixes
+
+* `UComp` Component struct for Satellites in the universe. ie. `UCompType` determines if a satellite is a planet, vehicle, etc...
+* `AComp` Component struct for ActiveEnt in the game engine. ie. `ACompCamera` represents a camera used for rendering
+
 # Code
 
 ## Data-Oriented Design (DOD)
 
-OSP is built with Data-Oriented Design in mind. This includes the [Entity Component System](Using-the-Entity-Component-System) architectures used. The program is not a 'Pure DOD', but it will still really help to get familiar with it. 
+OSP is built with Data-Oriented Design in mind. This includes the [Entity Component System](Using-the-Entity-Component-System) architectures used. The program is not 'Pure DOD', but it will still really help to get familiar with it. 
 
 In this decade, many game developers using Object Oriented Programming have realized they've made an oops. At least for games, code that behaves like real-world objects is hard to maintain, and leads to bad performance for both the computers and the programmers.
 
@@ -78,11 +80,12 @@ Folders in src:
 * `osp` is for core functionalities
 * `adera` various optional game-specific things
 * `planet-a` adds planets
+* `test_application` Simple console application for running demos
 
 Common subfolder names:
 * `Resource` File loading and data classes
 * `Active` Game engine-related ECS stuff for ActiveScene
-* `Machines` Machines used for vehicle parts
+* `Machines` Machines used for vehicle parts (usually in Active)
 * `Satellite` Satellite components for the universe
 * `Trajectories` Trajectory system classes for the universe
 
