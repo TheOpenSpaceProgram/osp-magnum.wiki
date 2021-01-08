@@ -99,7 +99,7 @@ There's no point in passing around resource names and file paths internally. Res
 
 ## Temporary debug code
 
-Try to keep 'raw OSP' clean from temporary debug code. Try to move test code close to or inside main.cpp. If not possible, then add a comment to indicate it.
+Try to keep 'raw OSP' clean from temporary debug code. Try to move test code and magic numbers into the test application. If not possible, then add a comment to indicate that something is temporary.
 
 There is an exception for files that have "Debug" in the name; go ahead and mess up those files.
 
