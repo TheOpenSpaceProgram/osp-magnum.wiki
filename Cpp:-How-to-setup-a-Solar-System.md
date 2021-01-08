@@ -1,4 +1,4 @@
-This might help understand what main.cpp is doing. This minimal example creates a universe, adds a planet to it, and just leaves it to do nothing. 
+This example can help you understand how to use the Universe. This minimal example creates a universe, adds a planet to it, and just leaves it to do nothing.
 
 ```cpp
 #include <osp/Universe.h>
